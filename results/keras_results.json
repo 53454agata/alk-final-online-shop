@@ -1,0 +1,11 @@
+{
+  "metric": "precision/recall",
+  "lower_is_better": false,
+  "keras_precision": 0.7339,
+  "keras_recall": 0.6769,
+  "sklearn_precision": 0.7037,
+  "sklearn_recall": 0.7382,
+  "sklearn_model": "LogisticRegression",
+  "network": "Dense 16 relu -> Dropout 0.2 -> Dense 8 relu -> Dense 1 sigmoid",
+  "epochs": 100
+}
