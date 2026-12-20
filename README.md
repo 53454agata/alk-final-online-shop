@@ -70,7 +70,10 @@ p-value and a plain-language sentence on the page itself.
 ## 5. Our models
 
 - **Baseline:** `DummyClassifier` (always predicts the majority class - "will return").
-- **Logistic regression** and an **MLP classifier**, both with `StandardScaler`, compared by **precision** and **recall** rather than accuracy alone, because the two mistakes cost the shop differently (see "Our model" on the website for the full reasoning): if the shop sends a 10%-off voucher to everyone predicted "will not return", an unnecessary voucher (false negative) happens often, since most customers do return, so the margin lost across many such cases adds up - while a missed at-risk customer (false positive for "will return") is a single lost sale, costlier in isolation but far less frequent.
+- **Logistic regression** and an **MLP classifier**, both with `StandardScaler`, compared by **precision** and **recall**. The shop sends a 10%-off voucher to everyone predicted "will not return" ("will return" = positive class):
+  - **false negative** (128 test customers) - we predict "will not return", but the customer would have come back anyway → an unnecessary voucher, which costs money directly. High recall = few of these.
+  - **false positive** (152 test customers) - we predict "will return", but the customer leaves → no voucher, a lost chance to win them back. High precision = few of these.
+  - Logistic regression has the higher recall (0.738 vs 0.701), the MLP the higher precision (0.725 vs 0.704). We use logistic regression on the "try it yourself" part.
 - `GridSearchCV` tunes the MLP's `hidden_layer_sizes` and `alpha`.
 - **Keras network** (`keras_part.ipynb`): a small dense network (`Dense(16) → Dropout(0.2) →
   Dense(8) → Dense(1, sigmoid)`), trained on the **exact same train/test split** as the website
