@@ -96,8 +96,8 @@ See the website for the charts, the t-test (money spent: returners vs. one-time 
 
 | Member | Part |
 |---|---|
-| Cristina | Fed the project requirements and data into Claude to generate the initial code (Keras network, data pipeline, Streamlit app), then ran, tested, debugged and verified everything end-to-end (including in Google Colab), analysed and interpreted the results, and prepared the presentation |
-| Agata | Reviewed and tested the code and results, helped analyse the findings and numbers/charts, suggested improvements, and prepared the presentation |
+| Cristina | Fed the project requirements and data into Claude to generate the initial code (Keras network, data pipeline, Streamlit app), then ran, tested, debugged and verified everything end-to-end (including in Google Colab), analysed and interpreted the results, and prepared the presentation; corrected the README (precision/recall, results, recency finding) |
+| Agata | Reviewed and tested the code and results, added the recency chart, fixed the precision/recall explanation and added the confusion matrix on the website, uploaded the project to GitHub and deployed it on Streamlit, and prepared the presentation |
 
 ## Running it
 
