@@ -219,24 +219,21 @@ scores = pd.DataFrame(rows).set_index("model").round(3)
 st.dataframe(scores)
 st.caption(f"Best MLP settings found by GridSearchCV: {models['mlp_params']}")
 
-st.markdown("""
-**Precision vs. recall - why it matters here.** Imagine the shop sends a 10%-off voucher to
-every customer our model predicts will **not** come back on their own.
-- A **false negative** (we predict "will not return" but they actually would have) costs the
-  shop an unnecessary 10% discount - and since most of our customers do return (see the
-  baseline above), this mistake happens often, so the margin lost across many such cases
-  adds up.
-- A **false positive** (we predict "will return" but they actually would not have) means we
-  miss the chance to nudge one at-risk customer back - a single lost sale, but this happens
-  far less often, since most customers are returners anyway.
+logreg_pred = models["logreg"].predict(models["X_test_s"])
+st.write("Confusion matrix of the logistic regression (rows = reality, columns = prediction: 0 = will not return, 1 = will return):")
+st.dataframe(confusion_matrix(models["y_test"], logreg_pred))
 
-So for this decision we care more about recall (shown above, for the "will return" class) 
-than about overall accuracy: false negatives are the far more frequent mistake here, so
-minimizing them protects our margins better overall than chasing precision, even though any
-individual lost sale (a false positive) is costlier in isolation.
-Since recall matters most here, we'd ship the logistic regression model: it has the higher 
-recall (0.738 vs 0.701), meaning fewer customers who will return anyway get an unnecessary 
-voucher, even though the MLP edges ahead on precision (0.725 vs 0.704).
+st.markdown("""
+**Precision vs. recall - which mistake costs money?** The shop sends a 10%-off voucher to
+every customer our model predicts will **not** come back ("will return" = positive class).
+- **False negative** (128 test customers): we predict "will not return", but they would have
+  come back anyway. The shop gives a voucher it did not need to give - this mistake **costs
+  money directly**. High recall = few of these.
+- **False positive** (152 test customers): we predict "will return", but they leave. They get
+  no voucher, so we lose the chance to win them back. High precision = few of these.
+
+We use the logistic regression for "try it yourself": it has the higher recall (0.738 vs
+0.701 for the MLP), so fewer unnecessary vouchers; the MLP is a bit more precise (0.725 vs 0.704).
 """)
 
 st.subheader("Our Keras network (part I)")
