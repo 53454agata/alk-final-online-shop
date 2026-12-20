@@ -63,9 +63,9 @@ For every customer with at least one order on or before 31 August 2011:
 
 ## 4. What we found
 
-See the website for the charts, the t-test (money spent: returners vs. one-time visitors) and
-the chi-square test (UK vs. other countries x returned yes/no) - both are explained with their
-p-value and a plain-language sentence on the page itself.
+See the website for the charts, the t-test (money spent: returners vs. one-time visitors) and the chi-square test (UK vs. other countries x returned yes/no) - both are explained with their p-value and a plain-language sentence on the page itself.
+
+- **Recency matters a lot:** 77% of customers whose last order was 0-30 days before the cutoff came back, but only 36% of those who had been away 181+ days - so our hypothesis was wrong about recency being a weak predictor (see the green chart on the website).
 
 ## 5. Our models
 
@@ -84,24 +84,11 @@ p-value and a plain-language sentence on the page itself.
 
 - **Limitations of our data:** we only have one year of data (Dec 2010-Dec 2011) from a single
   UK-based online gift shop, so our findings may not generalize to other retailers,
-  countries, or time periods. We also have no information about *why* someone stopped
-  ordering - price, a bad delivery experience, moving away, or switching to a competitor
-  all look identical in our data. 
-- **Limitations of our model:** we use only 5-6 behavioral features (orders, money, products,
-  basket size, recency, country) and a fairly short "after" window (September to early
-  December 2011, about 3 months) to decide whether someone "returned." A customer who
-  would have come back in month 4 or 5 is counted the same as someone who truly left for
-  good.
-- **What surprised us:** we expected one model to just be better overall, but instead each one
-  was better at a different thing. The Keras network was more precise (0.73 vs 0.70) - when
-  it says a customer will come back, it's right more often. But logistic regression catches
-  more of the actual returners (recall 0.68 vs 0.74). So which one is "better" depends on
-  what the shop cares about more: not wasting vouchers on people who'd return anyway, or not
-  missing people who actually need one to come back.
+  countries, or time periods. We also have no information about *why* someone stopped ordering - price, a bad delivery experience, moving away, or switching to a competitor all look identical in our data. 
+- **Limitations of our model:** we use only 5-6 behavioral features (orders, money, products, basket size, recency, country) and a fairly short "after" window (September to early December 2011, about 3 months) to decide whether someone "returned." A customer who would have come back in month 4 or 5 is counted the same as someone who truly left for good.
+- **What surprised us:** we expected one model to just be better overall, but instead each one was better at a different thing. The Keras network was more precise (0.73 vs 0.70) - when it says a customer will come back, it's right more often. But logistic regression catches more of the actual returners (recall 0.74 vs 0.68). So which one is "better" depends on what the shop cares about more: not wasting vouchers on people who'd return anyway, or not missing people who actually need one to come back.
 - **What the AI got wrong (and how we noticed):** Claude suggested installing TensorFlow in Cristina's existing Python environment without flagging that TensorFlow did not yet fully support that Python version (3.13) on Apple Silicon. The notebook looked like it was simply running - no error message, nothing in VS Code showing it was stuck - but after about two hours it still hadn't finished. A friend helped diagnose the real cause (a Python-version conflict) and fixed it by creating a separate environment with Python 3.12, after which the notebook ran correctly in a couple of minutes.
-- **With more time we would:** add recency-frequency-monetary (RFM) scores, try a longer
-  "after" window to see if more customers eventually return, and look at which specific
-  products or categories best predict a return.
+- **With more time we would:** add recency-frequency-monetary (RFM) scores, try a longer "after" window to see if more customers eventually return, and look at which specific products or categories best predict a return.
 
 (Also answered on the website itself, section 6 - keep both copies in sync.)
 
