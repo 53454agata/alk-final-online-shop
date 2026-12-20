@@ -196,6 +196,7 @@ ax2.bar(country_returns.index, country_returns.values, color="tab:blue")
 ax2.set_xlabel("Country")
 ax2.set_ylabel("% of customers who returned")
 ax2.set_title("Return rate by country (top 6 by customer count)")
+ax2.tick_params(axis="x", rotation=30)   # long country names overlapped
 st.pyplot(fig2)
 st.caption("Complements the chi-square test above, which only compares UK vs. non-UK.")
 
@@ -302,7 +303,7 @@ st.markdown("""
 - **What surprised us:** we expected one model to just be better overall, but instead each one
   was better at a different thing. The Keras network was more precise (0.73 vs 0.70) - when
   it says a customer will come back, it's right more often. But logistic regression catches
-  more of the actual returners (recall 0.68 vs 0.74). So which one is "better" depends on
+  more of the actual returners (recall 0.74 vs 0.68). So which one is "better" depends on
   what the shop cares about more: not wasting vouchers on people who'd return anyway, or not
   missing people who actually need one to come back.
 - **What the AI got wrong (and how we noticed):** Claude suggested installing TensorFlow in
