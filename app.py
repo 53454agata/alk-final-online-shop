@@ -130,11 +130,15 @@ st.subheader("A chart you can change")
 column = st.selectbox("Choose a feature", ["NumOrders", "TotalMoney", "NumProducts", "AvgBasket", "DaysSinceLastOrder"])
 log_scale = st.checkbox("Log scale on the x-axis (money and orders are very skewed)", value=column in ("TotalMoney", "AvgBasket"))
 fig, ax = plt.subplots()
+bins = 30
+if log_scale:                                   # on a log axis the bins must grow by ×, not +
+    positive = customers.loc[customers[column] > 0, column]
+    bins = np.logspace(np.log10(positive.min()), np.log10(positive.max()), 30)
 for returned, label, color in [(True, "came back", "tab:blue"), (False, "did not come back", "tab:orange")]:
     values = customers.loc[customers[TARGET] == returned, column]
     if log_scale:
         values = values[values > 0]
-    ax.hist(values, bins=30, alpha=0.6, label=label, color=color)
+    ax.hist(values, bins=bins, alpha=0.6, label=label, color=color)
 if log_scale:
     ax.set_xscale("log")
 ax.set_xlabel(column)
